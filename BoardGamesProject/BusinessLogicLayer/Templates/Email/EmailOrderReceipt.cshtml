@@ -1,0 +1,175 @@
+﻿@using DataAccessLayer.Entities
+@model Order
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333333;
+            margin: 0;
+            padding: 0; 
+        }
+
+        .header, .footer {
+            background-color: transparent;
+            padding: 20px;
+            text-align: center;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 32px;
+                color: #333333;
+            }
+
+            <!--
+            .header img {
+                height: 32px;
+                vertical-align: middle;
+                font-size: 32px;
+            }
+            -->
+
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333333;
+            text-align: center;
+        }
+
+        p {
+            color: #555555;
+            line-height: 1.6;
+            font-size: 13px;
+            text-align: justify;
+        }
+
+        .order-info, .product-info {
+            margin-bottom: 20px;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+            .product-table th, .product-table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            .product-table th {
+                background-color: #f4f4f4;
+            }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .letter-body {
+            font-family: Arial, sans-serif;
+            background-color: #F2F2F2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logoimg {
+            pointer-events: none;
+            cursor: none;
+            height: 32px;
+            font-size: 32px;
+            vertical-align: middle;
+        }
+
+            .logoimg * {
+                pointer-events: none;
+                display: none;
+            }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: inline-block;
+        }
+
+            .image-container button {
+                pointer-events: none;
+                display: none;
+            }
+
+    </style>
+</head>
+<body>
+    <div class="letter-body">
+    <!-- Header -->
+    <div class="header">
+        <div class="image-container">
+            <a href="https://refactoring.guru/uk/design-patterns/singleton">
+                <img class="logoimg" src="cid:logoImage" alt="BGS"/>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1>Thank You for Your Order!</h1>
+        <p>Dear @Model.User.UserName,</p>
+        <p>We appreciate your order and are excited to deliver your items. Below is the summary of your order:</p>
+
+        <div class="order-info">
+            <h2 style="text-align: center">Order Information</h2>
+            <p><strong>Order ID:</strong> @Model.Id</p>
+            <p><strong>Order Date:</strong> @Model.CreationDate.ToString("yyyy-MM-dd")</p>
+            <p><strong>Estimated Delivery Date:</strong> @Model.EstimatedDeliveryDate.ToString("yyyy-MM-dd")</p>
+            <p><strong>Total Price:</strong> $@Model.Price.ToString("F2")</p>
+        </div>
+
+        <div class="product-info">
+            <h2 style="text-align: center">Products</h2>
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var productOrder in Model.ProductOrders)
+                    {
+                        <tr>
+                            <td>@productOrder.Product.Name</td>
+                            <td>@productOrder.Count</td>
+                            <td>$@productOrder.Price.ToString("F2")</td>
+                            <td>$@((productOrder.Count * productOrder.Price).ToString("F2"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p style="text-align: center">If you have any questions or concerns, feel free to contact us. Thank you for choosing our store!</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2024 BoardGamesStore. All rights reserved.
+    </div>
+    </div>
+</body>
+</html>

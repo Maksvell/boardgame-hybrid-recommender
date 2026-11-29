@@ -1,0 +1,8 @@
+model,new_item_recall@50,new_items_share@10,users
+popularity,0.0,0.0,1604
+content,0.06104541845657805,0.10876666666666666,1604
+itemknn,0.0,0.0,1604
+als,0.0,0.0,1604
+weighted_hybrid,0.018712566873414754,0.016533333333333334,1604
+switching_hybrid,0.0,0.0,1604
+cascade_hybrid,0.0,0.0,1604

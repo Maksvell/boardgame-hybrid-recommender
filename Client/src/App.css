@@ -1,0 +1,12 @@
+.app-container {
+  background-color: var(--primary-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex-grow: 1;
+  background-color: var(--light-brown);
+  padding: 20px;
+}

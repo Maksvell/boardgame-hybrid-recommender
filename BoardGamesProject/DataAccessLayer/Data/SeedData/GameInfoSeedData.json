@@ -1,0 +1,72 @@
+[
+  {
+    "ProductId": 4,
+    "MinAmountOfPlayers": 2,
+    "MaxAmountOfPlayers": 5,
+    "TimeOfGame": "45-60 mins",
+    "AgeLimit": 12,
+    "Author": "John Smith",
+    "Composition": "Board, 50 miniatures, rulebook",
+    "GameRulesId": 1
+  },
+  {
+    "ProductId": 5,
+    "MinAmountOfPlayers": 4,
+    "MaxAmountOfPlayers": 7,
+    "TimeOfGame": "60-90 mins",
+    "AgeLimit": 14,
+    "Author": "Jane Doe",
+    "Composition": "Board, alien tokens, cards",
+    "GameRulesId": 2
+  },
+  {
+    "ProductId": 6,
+    "MinAmountOfPlayers": 2,
+    "MaxAmountOfPlayers": 4,
+    "TimeOfGame": "30-45 mins",
+    "AgeLimit": 10,
+    "Author": "Alex Hunt",
+    "Composition": "Cards, clues, board pieces",
+    "GameRulesId": 3
+  },
+  {
+    "ProductId": 7,
+    "MinAmountOfPlayers": 1,
+    "MaxAmountOfPlayers": 5,
+    "TimeOfGame": "60-120 mins",
+    "AgeLimit": 16,
+    "Author": "Emily Chang",
+    "Composition": "Tokens, board, fantasy items",
+    "GameRulesId": 4
+  },
+  {
+    "ProductId": 8,
+    "MinAmountOfPlayers": 3,
+    "MaxAmountOfPlayers": 6,
+    "TimeOfGame": "45-90 mins",
+    "AgeLimit": 15,
+    "Author": "Paul Drake",
+    "Composition": "Puzzle pieces, map, clues",
+    "GameRulesId": 5
+  },
+  {
+    "ProductId": 9,
+    "MinAmountOfPlayers": 1,
+    "MaxAmountOfPlayers": 2,
+    "TimeOfGame": "30-60 mins",
+    "AgeLimit": 12,
+    "Author": "Nancy Drew",
+    "Composition": "Deck of cards, rule sheet",
+    "GameRulesId": 6
+  },
+  {
+    "ProductId": 10,
+    "MinAmountOfPlayers": 5,
+    "MaxAmountOfPlayers": 10,
+    "TimeOfGame": "60-120 mins",
+    "AgeLimit": 13,
+    "Author": "Laura Green",
+    "Composition": "Map, jungle tokens, rulebook",
+    "GameRulesId": 7
+  }
+]

@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+BoardGamesProject/BoardGamesProject.WebAPI/Logs/
+BoardGamesProject/BoardGamesProject.WebAPI/Uploads/
+BoardGamesProject/BoardGamesProject.WebAPI/appsettings.Development.json
+
+# Node
+node_modules/
+dist/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+Recommender/.env
+Recommender/data/
+Recommender/artifacts/
+
+# Редактори й ОС
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

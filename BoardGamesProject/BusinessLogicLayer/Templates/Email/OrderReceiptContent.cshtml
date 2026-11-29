@@ -1,0 +1,87 @@
+﻿@using DataAccessLayer.Entities
+@model Order
+@{
+    Layout = "_Layout";
+}
+
+<div>
+    <style scoped>
+        h1 {
+            color: #333333;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        h2{
+            font-size: 19px;
+        }
+
+        p {
+            color: #555555;
+            line-height: 1.6;
+            font-size: 13px;
+            text-align: justify;
+        }
+
+        .order-info, .product-info {
+            margin-bottom: 20px;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+            .product-table th, .product-table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            .product-table th {
+                background-color: #f4f4f4;
+            }
+    </style>
+
+    <h1>Thank You for Your Order!</h1>
+    <p>Dear @Model.User.UserName,</p>
+    <p>We appreciate your order and are excited to deliver your items. Below is the summary of your order:</p>
+
+    <div class="order-info">
+        <h2 style="text-align: center">Order Information</h2>
+        <p><strong>Order ID:</strong> @Model.Id</p>
+        <p><strong>Order Date:</strong> @Model.CreationDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>Estimated Delivery Date:</strong> @Model.EstimatedDeliveryDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>Total Price:</strong> $@Model.Price.ToString("F2")</p>
+    </div>
+
+    <div class="product-info">
+        <h2 style="text-align: center">Products</h2>
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var productOrder in Model.ProductOrders)
+                {
+                    <tr>
+                        <td>@productOrder.Product.Name</td>
+                        <td>@productOrder.Count</td>
+                        <td>$@productOrder.Price.ToString("F2")</td>
+                        <td>$@((productOrder.Count * productOrder.Price).ToString("F2"))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p style="text-align: center">If you have any questions or concerns, feel free to contact us. Thank you for choosing our store!</p>
+
+</div>

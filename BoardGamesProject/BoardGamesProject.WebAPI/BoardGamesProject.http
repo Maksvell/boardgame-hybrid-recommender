@@ -1,0 +1,6 @@
+@BoardGamesProject_HostAddress = http://localhost:5111
+
+GET {{BoardGamesProject_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

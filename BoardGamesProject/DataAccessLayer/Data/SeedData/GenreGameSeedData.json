@@ -1,0 +1,16 @@
+[
+  { "GenreId": 1, "GameInfoId": 1 },
+  { "GenreId": 2, "GameInfoId": 1 },
+  { "GenreId": 3, "GameInfoId": 2 },
+  { "GenreId": 4, "GameInfoId": 3 },
+  { "GenreId": 1, "GameInfoId": 4 },
+  { "GenreId": 5, "GameInfoId": 5 },
+  { "GenreId": 2, "GameInfoId": 4 },
+  { "GenreId": 3, "GameInfoId": 3 },
+  { "GenreId": 4, "GameInfoId": 3 },
+  { "GenreId": 1, "GameInfoId": 5 },
+  { "GenreId": 4, "GameInfoId": 3 },
+  { "GenreId": 1, "GameInfoId": 4 },
+  { "GenreId": 5, "GameInfoId": 5 },
+  { "GenreId": 2, "GameInfoId": 2 }
+]

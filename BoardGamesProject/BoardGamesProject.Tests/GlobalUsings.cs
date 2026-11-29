@@ -1,0 +1,9 @@
+global using System.Linq.Expressions;
+global using AutoMapper;
+global using Moq;
+global using Xunit;
+global using DataAccessLayer.Data;
+global using DataAccessLayer.Entities;
+global using DataAccessLayer.Interfaces;
+global using DataAccessLayer.Storage;
+global using BusinessLogicLayer.Exceptions;

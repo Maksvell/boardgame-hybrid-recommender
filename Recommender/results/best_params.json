@@ -1,0 +1,32 @@
+{
+  "weighted_hybrid": {
+    "w_content": 0.05,
+    "w_neighborhood": 0.5,
+    "theta": 10
+  },
+  "switching_hybrid": {
+    "threshold": 1
+  },
+  "cascade_hybrid": {
+    "n_candidates": 100,
+    "second_weight": 0.1
+  },
+  "reranker": {
+    "lambdas": [
+      0.8,
+      0.0,
+      0.2
+    ],
+    "beta": 0.5
+  },
+  "als": {
+    "factors": 32,
+    "reg": 0.5,
+    "alpha": 20.0,
+    "iterations": 10
+  },
+  "itemknn": {
+    "k_neighbors": 200,
+    "shrink": 10.0
+  }
+}

@@ -1,0 +1,13 @@
+[
+  { "CategoryId": 1, "GameInfoId": 1 },
+  { "CategoryId": 2, "GameInfoId": 1 },
+  { "CategoryId": 3, "GameInfoId": 2 },
+  { "CategoryId": 3, "GameInfoId": 3 },
+  { "CategoryId": 5, "GameInfoId": 4 },
+  { "CategoryId": 2, "GameInfoId": 5 },
+  { "CategoryId": 1, "GameInfoId": 6 },
+  { "CategoryId": 5, "GameInfoId": 2 },
+  { "CategoryId": 4, "GameInfoId": 3 },
+  { "CategoryId": 5, "GameInfoId": 3 },
+  { "CategoryId": 1, "GameInfoId": 4 }
+]

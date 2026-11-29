@@ -1,0 +1,102 @@
+[
+  {
+    "Name": "Dice Set",
+    "Description": "A set of polyhedral dice for tabletop games.",
+    "Price": 15.99,
+    "Amount": 100,
+    "Publisher": "Dice Masters",
+    "Rating": 4.5,
+    "IsActive": true,
+    "ProductTypeId": 1
+  },
+  {
+    "Name": "Card Holder",
+    "Description": "A stylish holder for cards in various board games.",
+    "Price": 9.99,
+    "Amount": 150,
+    "Publisher": "AccessoryWorks",
+    "Rating": 4.2,
+    "IsActive": true,
+    "ProductTypeId": 1
+  },
+  {
+    "Name": "Board Organizer",
+    "Description": "An organizer to keep game components in order.",
+    "Price": 25.99,
+    "Amount": 80,
+    "Publisher": "GameCraft",
+    "Rating": 4.7,
+    "IsActive": true,
+    "ProductTypeId": 1
+  },
+  {
+    "Name": "Castle Siege",
+    "Description": "A medieval strategy board game.",
+    "Price": 59.99,
+    "Amount": 30,
+    "Publisher": "GameForge",
+    "Rating": 4.9,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Alien Invasion",
+    "Description": "A cooperative board game to defend against aliens.",
+    "Price": 49.99,
+    "Amount": 40,
+    "Publisher": "Galaxy Games",
+    "Rating": 4.6,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Mystery Mansion",
+    "Description": "A mystery-solving board game.",
+    "Price": 39.99,
+    "Amount": 35,
+    "Publisher": "ThrillSeekers",
+    "Rating": 4.8,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Fantasy Quest",
+    "Description": "A fantasy adventure board game.",
+    "Price": 54.99,
+    "Amount": 25,
+    "Publisher": "QuestWorld",
+    "Rating": 4.9,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Underworld Escapade",
+    "Description": "A horror-themed escape board game.",
+    "Price": 44.99,
+    "Amount": 20,
+    "Publisher": "FrightGames",
+    "Rating": 4.7,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Robot Rebellion",
+    "Description": "A sci-fi deck-building game.",
+    "Price": 34.99,
+    "Amount": 50,
+    "Publisher": "SciTech Games",
+    "Rating": 4.5,
+    "IsActive": true,
+    "ProductTypeId": 2
+  },
+  {
+    "Name": "Jungle Trek",
+    "Description": "An adventure game set in the jungle.",
+    "Price": 42.99,
+    "Amount": 40,
+    "Publisher": "Adventure Inc.",
+    "Rating": 4.8,
+    "IsActive": true,
+    "ProductTypeId": 2
+  }
+]

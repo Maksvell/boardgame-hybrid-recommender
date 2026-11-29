@@ -1,0 +1,89 @@
+﻿@using BusinessLogicLayer.Helpers
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F2F2F2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .letter-body {
+            font-family: Arial, sans-serif;
+            background-color: #F2F2F2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header, .footer {
+            background-color: transparent;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .footer p {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: inline-block;
+        }
+
+            .image-container button {
+                pointer-events: none;
+                display: none;
+            }
+
+        .logoimg {
+            pointer-events: none;
+            cursor: none;
+            height: 32px;
+            font-size: 32px;
+            vertical-align: middle;
+        }
+
+            .logoimg * {
+                pointer-events: none;
+                display: none;
+            }
+    </style>
+</head>
+<body>
+    <div class="letter-body">
+        <div class="header">
+            <div class="image-container">
+                <a href="@Constants.EMAIL_LOGO_REFERENCE">
+                    <img class="logoimg" src="cid:LogoImage" alt="BGS" />
+                </a>
+            </div>
+        </div>
+
+        <div class="container">
+            @RenderBody()
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 BoardGamesStore. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

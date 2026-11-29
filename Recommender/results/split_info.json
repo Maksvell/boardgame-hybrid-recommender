@@ -1,0 +1,8 @@
+{
+  "train": 3373993,
+  "test": 843087,
+  "val_train": 2698046,
+  "val": 675947,
+  "eval_users": 3000,
+  "val_users": 1500
+}
