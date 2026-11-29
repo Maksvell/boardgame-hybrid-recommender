@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { ProductInfo } from "../../models/Product/ProductInfo";
 import { productService } from "../../services/productService";
+import { getValidationErrorMessage } from "../../utils/errorHandling";
 
 export const useFileUpload = (
   productId: number,
@@ -19,7 +20,8 @@ export const useFileUpload = (
       setError(null);
       return true;
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Error uploading file");
+      // повідомлення валідатора сервера (наприклад, про недопустимі символи в назві файлу)
+      setError(getValidationErrorMessage(error));
       return false;
     } finally {
       setLoading(false);
@@ -33,7 +35,7 @@ export const useFileUpload = (
       onUpdate(updatedProduct);
       setError(null);
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Error deleting file");
+      setError(getValidationErrorMessage(error));
     }
   };
 

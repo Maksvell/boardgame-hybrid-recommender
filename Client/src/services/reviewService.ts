@@ -115,6 +115,6 @@ export const reviewService = {
   },
 
   deleteReviewAsMod: async (reviewId: number) => {
-    await apiClient.delete(`/review${reviewId}`);
+    await apiClient.delete(`/review/moderation/${reviewId}`);
   },
 };

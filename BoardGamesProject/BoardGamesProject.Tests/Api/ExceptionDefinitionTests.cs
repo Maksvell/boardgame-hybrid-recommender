@@ -1,4 +1,4 @@
-using BoardGamesProject.WebAPI.Helpers;
+﻿using BoardGamesProject.WebAPI.Helpers;
 
 namespace BoardGamesProject.Tests.Api;
 
@@ -13,6 +13,7 @@ public class ExceptionDefinitionTests
         { new NotEnoughInStockException("Catan"), 409 },
         { new OnlyOneReviewException(7, 3), 400 },
         { new UserHaveNoAccessException(7, "delete others review"), 403 },
+        { new PaymentNotConfirmedException("cs_test_1"), 400 },
         { new InvalidOperationException("unexpected"), 500 }
     };
 

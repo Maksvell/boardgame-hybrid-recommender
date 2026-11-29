@@ -21,8 +21,13 @@ import { DeleteUserDialog } from "./AdminUserList/DeleteUserDialog";
 import { RoleEditDialog } from "./AdminUserList/RoleEditDialog";
 import { RecommenderPanel } from "./AdminUserList/RecommenderPanel";
 import { adminUserListPage } from "./userStyles";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store/store";
+import { isAdmin } from "../../utils/isModerator";
 
 export const AdminUserListPage: React.FC = () => {
+  const { user: currentUser } = useSelector((state: RootState) => state.auth);
+  const admin = isAdmin(currentUser);
   const [users, setUsers] = useState<UserWithRoles[]>([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState<PaginationHeaders>({
@@ -135,11 +140,11 @@ export const AdminUserListPage: React.FC = () => {
 
   return (
     <Container maxWidth="lg" sx={adminUserListPage.container}>
-      <RecommenderPanel />
+      {admin && <RecommenderPanel />}
 
       <Box sx={adminUserListPage.headerBox}>
         <Typography variant="h4" component="h1" gutterBottom>
-          Admin User Management
+          {admin ? "Admin User Management" : "User Management"}
         </Typography>
         <UserSearchBar
           search={search}
@@ -157,6 +162,7 @@ export const AdminUserListPage: React.FC = () => {
           <UsersTable
             users={users}
             onEditRole={handleOpenEditDialog}
+            canEditRoles={admin}
             onDeleteUser={handleOpenDeleteDialog}
           />
 

@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BASE_URL = "https://localhost:7038/api";
+// запити йдуть через проксі vite (vite.config.ts), тож клієнт і API мають одне походження
+// і cookie з SameSite=Strict надсилаються
+const BASE_URL = "/api";
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,

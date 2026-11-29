@@ -20,7 +20,7 @@ public class UserRepository(UserManager<User> userManager, DataContext context)
 
         if (!string.IsNullOrEmpty(userParams.Search))
         {
-            query = query.Where(p => EF.Functions.Like(p.UserName!.ToLower(), $"%{userParams.Search}%"));
+            query = query.Where(p => EF.Functions.Like(p.UserName!.ToLower(), $"%{userParams.Search.ToLower()}%"));
         }
 
         await query.ForEachAsync(u => u.Photos = u.Photos.Where(ph => ph.IsMain).ToList());
@@ -37,7 +37,7 @@ public class UserRepository(UserManager<User> userManager, DataContext context)
 
         if (!string.IsNullOrEmpty(userParams.Search))
         {
-            query = query.Where(p => EF.Functions.Like(p.UserName!.ToLower(), $"%{userParams.Search}%"));
+            query = query.Where(p => EF.Functions.Like(p.UserName!.ToLower(), $"%{userParams.Search.ToLower()}%"));
         }
 
         await query.ForEachAsync(u => u.Photos = u.Photos.Where(ph => ph.IsMain).ToList());

@@ -269,11 +269,13 @@ public class ProductService(IUnitOfWork<DataContext> unitOfWork, IMapper mapper,
 
         if (product.GameInfo != null)
         {
-            await gameInfoService.DeleteItemByIdAsync(product.GameInfo.Id);
+            // файли й ідентифікатор беремо до видалення характеристик: після нього EF обнуляє навігацію product.GameInfo
+            var gameInfoId = product.GameInfo.Id;
+            var files = product.GameInfo.GameFiles?.ToList() ?? new List<GameFiles>();
 
-            var files = product.GameInfo.GameFiles.ToList();
+            if (files.Count > 0) await gameFilesService.DeleteRangeFilesAsync(files);
 
-            if (files != null) await gameFilesService.DeleteRangeFilesAsync(files);
+            await gameInfoService.DeleteItemByIdAsync(gameInfoId);
         }
 
         await historyService.DeleteRangeForProductAsync(productId);
@@ -325,7 +327,7 @@ public class ProductService(IUnitOfWork<DataContext> unitOfWork, IMapper mapper,
     {
         if (!await productsRepo.IsProductExistAsync(productId)) throw new ObjectNotFoundException(typeof(Product));
 
-        if (productsRepo.GetByIdAsync(productId).Result!.ProductTypeId != Helpers.Constants.GAME_TYPE_ID) 
+        if ((await productsRepo.GetByIdAsync(productId))!.ProductTypeId != Helpers.Constants.GAME_TYPE_ID) 
             throw new ProductIsNotGameException(productId);
 
         var gameInfoId = await gameInfoService.GetIdByProductIdAsync(productId) ?? throw new ObjectNotFoundException(typeof(GameInfo));

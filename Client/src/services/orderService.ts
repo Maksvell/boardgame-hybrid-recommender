@@ -54,6 +54,14 @@ export const orderService = {
     return response.data.url;
   },
 
+  // після повернення зі Stripe сервер перевіряє сесію і позначає замовлення оплаченим
+  async confirmPayment(sessionId: string): Promise<number> {
+    const response = await apiClient.post(
+      `/checkout/confirm/${encodeURIComponent(sessionId)}`
+    );
+    return response.data.orderId;
+  },
+
   async getReceipt(id: number) {
     const response = await apiClient.get(`/order/receipt/${id}`, {
       responseType: "arraybuffer",

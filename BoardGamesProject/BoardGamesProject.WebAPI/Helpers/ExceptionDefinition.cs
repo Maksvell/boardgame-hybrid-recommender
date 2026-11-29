@@ -46,6 +46,12 @@ public static class ExceptionDefinition
                 Detail = ex.Message
             },
 
+            PaymentNotConfirmedException ex => new()
+            {
+                Status = (int)HttpStatusCode.BadRequest,
+                Detail = ex.Message
+            },
+
             ProductIsNotGameException ex => new()
             {
                 Status = (int)HttpStatusCode.BadRequest,

@@ -59,13 +59,16 @@ export const OrderActionButtons = ({
   return (
     <>
       <Box sx={orderActionButtons.container}>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={() => onCheckout(order)}
-        >
-          Checkout
-        </Button>
+        {/* оплатити можна лише щойно оформлене замовлення: після оплати воно стає підтвердженим */}
+        {order.status.replace(/\s+/g, "").toLowerCase() === "orderplaced" && (
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => onCheckout(order)}
+          >
+            Checkout
+          </Button>
+        )}
         <Button
           variant="outlined"
           color="secondary"

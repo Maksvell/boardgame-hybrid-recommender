@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.DTOs.Order;
+using BusinessLogicLayer.Extensions;
 using BusinessLogicLayer.Interfaces.IOrderServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,5 +21,14 @@ public class CheckoutController(ICheckoutService checkoutService) : BaseApiContr
         {
             return BadRequest(new { message = ex.Message });
         }
+    }
+
+    [Authorize]
+    [HttpPost("confirm/{sessionId}")]
+    public async Task<IActionResult> ConfirmPayment(string sessionId)
+    {
+        var orderId = await checkoutService.ConfirmPaymentAsync(sessionId, User.GetUserId());
+
+        return Ok(new { orderId });
     }
 }

@@ -186,16 +186,18 @@ const NavigationPanel = () => {
               </MenuItem>
             ))}
           </Menu>
-          <Button
-            size="small"
-            onClick={() => {
-              navigate("/users");
-            }}
-            sx={navigationPanel.navigationButton}
-          >
-            Users
-          </Button>
-          {isAdmin(user) && (
+          {user && (
+            <Button
+              size="small"
+              onClick={() => {
+                navigate("/users");
+              }}
+              sx={navigationPanel.navigationButton}
+            >
+              Users
+            </Button>
+          )}
+          {isModerator(user) && (
             <Button
               size="small"
               onClick={() => {
@@ -203,7 +205,29 @@ const NavigationPanel = () => {
               }}
               sx={navigationPanel.navigationButton}
             >
-              Admin
+              {isAdmin(user) ? "Admin" : "Moderation"}
+            </Button>
+          )}
+          {isModerator(user) && (
+            <Button
+              size="small"
+              onClick={() => {
+                navigate("/products/withdrawn");
+              }}
+              sx={navigationPanel.navigationButton}
+            >
+              Withdrawn
+            </Button>
+          )}
+          {isAdmin(user) && (
+            <Button
+              size="small"
+              onClick={() => {
+                navigate("/history");
+              }}
+              sx={navigationPanel.navigationButton}
+            >
+              Stock log
             </Button>
           )}
           {isWorker(user) && (

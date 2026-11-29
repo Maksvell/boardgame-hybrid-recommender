@@ -55,7 +55,7 @@ export const AddToCartButton = ({
         onClick={() => handleQuantityChange(quantity - 1)}
         aria-label="Decrease quantity"
       >
-        <Remove />
+        <Remove fontSize="small" />
       </IconButton>
 
       <TextField
@@ -77,18 +77,31 @@ export const AddToCartButton = ({
         onClick={() => handleQuantityChange(quantity + 1)}
         aria-label="Increase quantity"
       >
-        <Add />
+        <Add fontSize="small" />
       </IconButton>
 
       <Tooltip title="Add to Cart">
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={handleAddToCart}
-          startIcon={<CartIcon />}
-        >
-          {variant === "full" ? "Add to Cart" : ""}
-        </Button>
+        {variant === "full" ? (
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleAddToCart}
+            startIcon={<CartIcon />}
+          >
+            Add to Cart
+          </Button>
+        ) : (
+          // у вузькій картці (каталог, карусель схожих ігор) кнопка підтвердження компактна,
+          // щоб уміщатися поруч із полем кількості
+          <IconButton
+            size="small"
+            color="primary"
+            onClick={handleAddToCart}
+            aria-label="Confirm add to cart"
+          >
+            <CartIcon fontSize="small" />
+          </IconButton>
+        )}
       </Tooltip>
     </Box>
   );

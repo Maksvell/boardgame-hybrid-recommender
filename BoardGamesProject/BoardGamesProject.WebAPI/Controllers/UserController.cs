@@ -1,5 +1,6 @@
 ﻿using BoardGamesProject.WebAPI.Extensions;
 using BusinessLogicLayer.DTOs.User;
+using BusinessLogicLayer.Extensions;
 using BusinessLogicLayer.Interfaces.IUserServices;
 using DataAccessLayer.Helpers;
 using Microsoft.AspNetCore.Authorization;
@@ -9,16 +10,24 @@ namespace BoardGamesProject.WebAPI.Controllers;
 
 public class UserController(IUserService userService) : BaseApiController
 {
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetPaginatedUsers([FromQuery] UserParams userParams)
     {
         var users = await userService.GetPaginatedUsersAsync(userParams);
+
+        // адресу пошти інших користувачів бачить лише персонал
+        if (!IsStaff())
+        {
+            foreach (var user in users) user.Email = string.Empty;
+        }
 
         Response.AddPaginationHeader(users);
 
         return Ok(users);
     }
 
+    [Authorize(Policy = "RequireModeratorRole")]
     [HttpGet("roles")]
     public async Task<IActionResult> GetPaginatedUsersWithRoles([FromQuery] UserParams userParams)
     {
@@ -29,10 +38,13 @@ public class UserController(IUserService userService) : BaseApiController
         return Ok(users);
     }
 
+    [Authorize]
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetUserInfoById(int id)
     {
         var user = await userService.GetUserByIdAsync(id);
+
+        if (!IsStaff() && User.GetUserId() != id) user.Email = string.Empty;
 
         return Ok(user);
     }
@@ -72,4 +84,6 @@ public class UserController(IUserService userService) : BaseApiController
 
         return Ok();
     }
+
+    private bool IsStaff() => User.IsInRole("Admin") || User.IsInRole("Moderator");
 }

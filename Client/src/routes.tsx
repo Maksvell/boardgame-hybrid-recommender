@@ -3,6 +3,10 @@ import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { LoginForm } from "./components/account/LoginForm";
 import { RootLayout } from "./components/layout/RootLayout";
 import { ProtectedRoute } from "./components/account/ProtectedRoute";
+import { RoleRoute } from "./components/account/RoleRoute";
+import { isAdmin, isModerator, isWorker } from "./utils/isModerator";
+import { WithdrawnProductsPage } from "./components/products/Withdrawn/WithdrawnProductsPage";
+import { StockHistoryPage } from "./components/admin/StockHistoryPage";
 import { AccountProfile } from "./components/account/AccountProfile";
 import { RegisterForm } from "./components/account/RegisterForm";
 import { Cart } from "./components/order/Cart/Cart";
@@ -71,18 +75,6 @@ const AppRoutes: React.FC = () => {
               element: <UserOrders />,
             },
             {
-              path: "/product/add",
-              element: <AddProductForm />,
-            },
-            {
-              path: "/product/update/:id",
-              element: <UpdateProductForm />,
-            },
-            {
-              path: "/types",
-              element: <TypesPage />,
-            },
-            {
               path: "/user/:id",
               element: <UserProfile />,
             },
@@ -91,12 +83,48 @@ const AppRoutes: React.FC = () => {
               element: <UserListPage />,
             },
             {
-              path: "/users/roles",
-              element: <AdminUserListPage />,
+              // сторінки модератора (адміністратор має ті самі права)
+              element: <RoleRoute allow={isModerator} />,
+              children: [
+                {
+                  path: "/product/add",
+                  element: <AddProductForm />,
+                },
+                {
+                  path: "/product/update/:id",
+                  element: <UpdateProductForm />,
+                },
+                {
+                  path: "/types",
+                  element: <TypesPage />,
+                },
+                {
+                  path: "/users/roles",
+                  element: <AdminUserListPage />,
+                },
+                {
+                  path: "/products/withdrawn",
+                  element: <WithdrawnProductsPage />,
+                },
+              ],
             },
             {
-              path: "/moderation/orders",
-              element: <ModerationOrders />,
+              element: <RoleRoute allow={isAdmin} />,
+              children: [
+                {
+                  path: "/history",
+                  element: <StockHistoryPage />,
+                },
+              ],
+            },
+            {
+              element: <RoleRoute allow={isWorker} />,
+              children: [
+                {
+                  path: "/moderation/orders",
+                  element: <ModerationOrders />,
+                },
+              ],
             },
           ],
         },

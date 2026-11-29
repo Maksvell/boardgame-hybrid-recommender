@@ -32,7 +32,7 @@ public class ProductRepository(DataContext context) : Repository<Product>(contex
 
         if (!string.IsNullOrEmpty(productParams.Search))
         {
-            query = query.Where(p => EF.Functions.Like(p.Name!.ToLower(), $"%{productParams.Search}%"));
+            query = query.Where(p => EF.Functions.Like(p.Name!.ToLower(), $"%{productParams.Search.ToLower()}%"));
         }
 
         query = query.Where(x => x.Price >= productParams.MinPrice && x.Price <= productParams.MaxPrice);

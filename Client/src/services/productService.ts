@@ -165,6 +165,30 @@ export const productService = {
     return response.data;
   },
 
+  // вилучені з продажу товари: перегляд і повернення (модератор), остаточне видалення (адміністратор)
+  async getWithdrawnProducts(params: ProductParams = {}) {
+    // сервер повертає масив товарів, а дані про сторінки – у заголовку Pagination
+    const response = await apiClient.post<Product[]>("/product/deleted", {
+      pageNumber: params.pageNumber,
+      pageSize: params.pageSize,
+      search: params.search?.trim() || undefined,
+    });
+    const header = response.headers["pagination"];
+    const pagination = header ? JSON.parse(header) : null;
+    return {
+      items: response.data,
+      totalPages: pagination?.totalPages ?? 1,
+    };
+  },
+
+  async restoreProduct(productId: number) {
+    await apiClient.put(`/product/deleted/${productId}`);
+  },
+
+  async deleteProductPermanently(productId: number) {
+    await apiClient.delete(`/product/deleted/${productId}`);
+  },
+
   async addPhoto(productId: number, file: File) {
     const formData = new FormData();
     formData.append("file", file);

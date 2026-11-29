@@ -25,12 +25,15 @@ interface UsersTableProps {
   users: UserWithRoles[];
   onEditRole: (user: UserWithRoles) => void;
   onDeleteUser: (user: UserWithRoles) => void;
+  // ролі змінює лише адміністратор, модератор може тільки видаляти облікові записи
+  canEditRoles: boolean;
 }
 
 export const UsersTable: React.FC<UsersTableProps> = ({
   users,
   onEditRole,
   onDeleteUser,
+  canEditRoles,
 }) => {
   const { getRoleName, getRoleColor } = useRoleHelpers();
 
@@ -71,14 +74,16 @@ export const UsersTable: React.FC<UsersTableProps> = ({
                 </TableCell>
                 <TableCell align="center">
                   <Box sx={usersTable.actionsBox}>
-                    <Tooltip title="Edit Roles">
-                      <IconButton
-                        onClick={() => onEditRole(user)}
-                        color="primary"
-                      >
-                        <EditIcon />
-                      </IconButton>
-                    </Tooltip>
+                    {canEditRoles && (
+                      <Tooltip title="Edit Roles">
+                        <IconButton
+                          onClick={() => onEditRole(user)}
+                          color="primary"
+                        >
+                          <EditIcon />
+                        </IconButton>
+                      </Tooltip>
+                    )}
                     <Tooltip title="Delete User">
                       <IconButton
                         onClick={() => onDeleteUser(user)}

@@ -11,10 +11,10 @@ export const addToCartButton = {
   container: {
     display: "flex",
     alignItems: "center",
-    gap: 1,
+    gap: 0.5,
   },
   quantityField: {
-    width: 60,
+    width: 48,
     textAlign: "center",
   },
 };

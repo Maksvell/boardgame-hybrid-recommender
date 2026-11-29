@@ -47,14 +47,14 @@ public class AccountController(IAccountService accountService, IUserPhotoService
         {
             HttpOnly = true,
             Secure = true,
-            SameSite = SameSiteMode.None
+            SameSite = SameSiteMode.Strict
         });
 
         Response.Cookies.Append("RefreshToken", user.RefreshToken, new CookieOptions
         {
             HttpOnly = true,
             Secure = true,
-            SameSite = SameSiteMode.None
+            SameSite = SameSiteMode.Strict
         });
 
         return Ok(new { user.Username, user.Id });

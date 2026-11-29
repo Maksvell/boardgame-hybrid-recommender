@@ -28,6 +28,9 @@ public class JwtCookieMiddleware(ITokenService tokenService) : IMiddleware
                     {
                         var newAccessToken = await tokenService.CreateTokenAsync(userId);
 
+                        // поточний запит теж іде з новим токеном, інакше він отримав би 401
+                        accessToken = newAccessToken;
+
                         context.Response.Cookies.Append("AuthToken", newAccessToken, new CookieOptions
                         {
                             HttpOnly = true,

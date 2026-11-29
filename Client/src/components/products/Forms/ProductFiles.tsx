@@ -16,7 +16,6 @@ import { CloudUpload, DeleteOutlined } from "@mui/icons-material";
 import { ProductInfo } from "../../../models/Product/ProductInfo";
 import { useFileUpload } from "../../../hooks/ProductForm/useFileUpload";
 import { productFiles } from "./productFormsStyles";
-import { getValidationErrorMessage } from "../../../utils/errorHandling";
 
 interface ProductFilesProps {
   productData: ProductInfo;
@@ -84,7 +83,6 @@ export function ProductFiles({
 
       {error && (
         <Typography color="error" variant="body2" sx={productFiles.errorText}>
-          {getValidationErrorMessage(error)}
           {error}
         </Typography>
       )}
@@ -134,11 +132,21 @@ export function ProductFiles({
           >
             Selected file: {selectedFile?.name}
           </Typography>
+          {error && (
+            <Typography color="error" variant="body2">
+              {error}
+            </Typography>
+          )}
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCancelUpload}>Cancel</Button>
           <Button
-            onClick={() => handleUpload(selectedFile!, newFileName)}
+            onClick={async () => {
+              // після успішного завантаження діалог закривається
+              if (await handleUpload(selectedFile!, newFileName)) {
+                handleCancelUpload();
+              }
+            }}
             disabled={!newFileName.trim() || loading}
           >
             {loading ? "Uploading..." : "Upload"}
